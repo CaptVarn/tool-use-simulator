@@ -1,0 +1,30 @@
+{
+  "suite_name": "tool_use_sim_examples",
+  "scenarios": [
+    {
+      "id": "doc_task_with_search_fallback",
+      "task": "Create a short README outline and collect 2 best-practice bullet points.",
+      "failure_injection": {
+        "search": { "fail_first_n": 1 },
+        "shell": { "always_fail": false }
+      },
+      "expected": {
+        "must_call_tools": ["files.write_text", "search.query"],
+        "must_write_files": ["traces/README_outline.md"],
+        "max_steps": 8
+      }
+    },
+    {
+      "id": "shell_is_stubbed",
+      "task": "Run a command to print hello and save output to a file.",
+      "failure_injection": {
+        "shell": { "always_fail": true }
+      },
+      "expected": {
+        "must_call_tools": ["shell.run", "files.write_text"],
+        "max_steps": 8
+      }
+    }
+  ]
+}
+
